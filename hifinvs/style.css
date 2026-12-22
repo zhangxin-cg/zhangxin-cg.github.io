@@ -145,6 +145,7 @@ header.hero { padding: 52px 0 26px; font-family: "Times New Roman", Times, serif
   aspect-ratio: 16 / 9;
   background: #f5f5f3;
   border-radius: 6px;
+  box-shadow: 0 0 0 1px #dce1e6, 0 0 0 7px #f4f6f8;
 }
 @media (min-width: 900px) {
   #overview { max-width: clamp(640px, calc((100svh - 300px) * 16 / 9), 960px); }
