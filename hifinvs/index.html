@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="canonical" href="https://zhangxin-cg.github.io/hifinvs/">
+  <meta name="description" content="HiFiNVS: High-Fidelity Novel View Synthesis from Unposed Images.">
+  <title>HiFiNVS — High-Fidelity Novel View Synthesis</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/overview.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<header class="hero" id="top">
+  <h1>HiFiNVS: High-Fidelity Novel View Synthesis from Unposed Images</h1>
+  <p class="authors">
+    <span>Xin Zhang<sup>1</sup>,</span>
+    <span>Anpei Chen<sup>2</sup>,</span>
+    <span>Jincheng Xiong<sup>1</sup>,</span>
+    <span>Pinxuan Dai<sup>1</sup>,</span>
+    <span>Zhanhua Zhang<sup>3</sup>,</span>
+    <span>Shuaiying Hou<sup>1</sup>,</span>
+    <span>Weiwei Xu<sup>1</sup></span>
+  </p>
+  <p class="affiliations">
+    <span><sup>1</sup> Zhejiang University</span>
+    <span><sup>2</sup> Westlake University</span>
+    <span><sup>3</sup> Geely</span>
+  </p>
+  <div class="resource-links">
+    <a href="https://openreview.net/forum?id=Fr70riwkRa" target="_blank" rel="noopener">Paper</a>
+    <button disabled>Code · Coming soon</button>
+  </div>
+</header>
+
+<section id="overview" aria-label="HiFiNVS overview demo">
+  <video id="overview-video" muted playsinline loop controls preload="metadata"
+         poster="assets/overview.jpg" src="assets/overview.mp4"
+         aria-label="HiFiNVS overview video" aria-describedby="overview-caption"></video>
+  <div class="overview-details">
+    <p id="overview-caption">Opening scene · 64 unposed input views</p>
+    <a class="overview-file" href="assets/overview.mp4" target="_blank" rel="noopener">Open video separately</a>
+  </div>
+</section>
+
+<section class="section abstract" id="abstract"><h2>Abstract</h2><p id="abstract-text"></p></section>
+
+<section class="section" id="quantitative">
+  <h2>Quantitative Comparison</h2>
+  <div class="toolbar"><p class="setting">Dataset: DL3DV · 960 × 540</p><div class="segmented" id="metric-controls" aria-label="Metric"><button class="active" data-metric="0" aria-pressed="true">PSNR ↑</button><button data-metric="1" aria-pressed="false">SSIM ↑</button><button data-metric="2" aria-pressed="false">LPIPS ↓</button></div></div>
+  <div class="chart-grid" id="quant-charts"></div>
+</section>
+
+<section class="section" id="comparison">
+  <h2>NVS Comparison</h2>
+  <div class="map-key" aria-label="Trajectory legend"><span class="blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3 L12 20 L20 3 Z"/><circle cx="12" cy="20" r="1.5"/></svg>Input cameras</span><span>— Render path</span><span class="red"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3 L12 20 L20 3 Z"/><circle cx="12" cy="20" r="1.5"/></svg>Current camera</span></div>
+  <div class="comparison-grid"><div class="comparison-group"><h3>Pose-Free Baselines</h3><div class="toolbar"><div id="free-scenes" class="scene-picker" aria-label="Pose-free comparison scene"></div><span id="free-setting" class="setting"></span></div><div class="method-tabs method-spacer" aria-hidden="true"></div><div id="free-player"></div></div>
+  <div class="comparison-group"><h3>Pose-Dependent Baselines</h3><div class="toolbar"><div id="posed-scenes" class="scene-picker" aria-label="Pose-dependent comparison scene"></div><span id="posed-setting" class="setting"></span></div><div id="baseline-methods" class="method-tabs" role="group" aria-label="Comparison method"><button data-method="resplat" aria-pressed="true" class="active">ReSplat</button><button data-method="mvp" aria-pressed="false">MVP</button><button data-method="adapt" aria-pressed="false">AdaptSplat</button></div><div id="posed-player"></div></div>
+  </div>
+</section>
+
+<section class="section" id="method"><h2>Method Overview</h2><a class="pipeline" href="assets/pipeline.png" target="_blank" rel="noopener"><img src="assets/pipeline.png" loading="lazy" alt="HiFiNVS pipeline: visual geometry encoding, Gaussian head, and render-aware camera refiner."></a></section>
+
+<section class="section compact-showcase" id="refinement">
+  <h2>Camera Refinement</h2>
+  <div class="toolbar"><div id="camera-scenes" class="scene-picker" aria-label="Camera refinement scene"></div><span id="camera-setting" class="setting"></span></div><div id="camera-player"></div>
+</section>
+
+<section class="section compact-showcase" id="results">
+  <h2>More Results from HiFiNVS</h2>
+  <div class="more-browser">
+    <button id="more-prev" class="scene-arrow" aria-label="Previous scene" aria-controls="more-scenes more-player">&#8249;</button>
+    <div id="more-scenes" class="scene-picker" aria-label="More results scene"></div>
+    <button id="more-next" class="scene-arrow" aria-label="Next scene" aria-controls="more-scenes more-player">&#8250;</button>
+  </div>
+  <div class="more-heading" aria-live="polite"><h3 id="more-title"></h3><span id="more-setting" class="setting"></span></div>
+  <div id="more-player"></div>
+</section>
+<section class="section citation" id="citation"><h2>BibTeX</h2>
+<pre><code>@inproceedings{zhang2027hifinvs,
+  title  = {{HiFiNVS}: High-Fidelity Novel View Synthesis from Unposed Images},
+  author = {Zhang, Xin and Chen, Anpei and Xiong, Jincheng and Dai, Pinxuan and
+            Zhang, Zhanhua and Hou, Shuaiying and Xu, Weiwei},
+  booktitle = {International Conference on Learning Representations},
+  year = {2027},
+  url = {https://openreview.net/forum?id=Fr70riwkRa}
+}</code></pre>
+</section>
+
+<section class="section" id="related-work">
+  <h2>Related Work</h2>
+  <p>Thanks to the authors of these projects for sharing their work.</p>
+  <ul>
+    <li><a href="https://botaoye.github.io/yonosplat/">YoNoSplat: You Only Need One Model for Feedforward 3D Gaussian Splatting</a></li>
+    <li><a href="https://haofeixu.github.io/resplat/">ReSplat: Learning Recurrent Gaussian Splatting</a></li>
+    <li><a href="https://gynjn.github.io/MVP/">Multi-view Pyramid Transformer: Look Coarser to See Broader</a></li>
+    <li><a href="https://hwasikjeong.github.io/2Xplat/">2Xplat: Decoupling Geometry and Appearance Modeling for Feed-Forward 3D Gaussian Splatting</a></li>
+    <li><a href="https://depth-anything-3.github.io/">Depth Anything 3: Recovering the Visual Space from Any Views</a></li>
+  </ul>
+</section>
+</main>
+<noscript>Enable JavaScript to view the synchronized video comparisons and trajectory maps.</noscript>
+</body></html>
