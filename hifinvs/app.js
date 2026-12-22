@@ -12,11 +12,23 @@ function loadPreview(el) {
   if (el.dataset.poster) el.poster = el.dataset.poster;
   if (el.dataset.src) el.src = el.dataset.src;
 }
+const stripObserver = new IntersectionObserver(entries => {
+  for (const {target, isIntersecting} of entries) {
+    if (!isIntersecting) continue;
+    loadPreview(target);
+    stripObserver.unobserve(target);
+  }
+}, {root: $('#more-scenes'), rootMargin: '0px 120px'});
 const previewObserver = new IntersectionObserver(entries => {
   for (const {target, isIntersecting} of entries) {
     if (!isIntersecting) continue;
     nearbySections.add(target);
-    target.querySelectorAll('[data-poster], [data-src]').forEach(loadPreview);
+    target.querySelectorAll('[data-poster]').forEach(loadPreview);
+    target.querySelectorAll('[data-src]').forEach(img => {
+      if (img.closest('button')) img.fetchPriority = 'low';
+      if (img.closest('#more-scenes')) stripObserver.observe(img);
+      else loadPreview(img);
+    });
     previewObserver.unobserve(target);
   }
 }, {rootMargin: '600px 0px'});
@@ -26,6 +38,22 @@ for (const id of ['comparison','method','refinement','results']) {
 const activePlayers=new Set();
 $('#abstract-text').textContent=D.abstract;
 const visiblePlayers=new Map();
+// Warm only selected players near the viewport. Skip fast scrolls and metered connections.
+const warmObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    const player = visiblePlayers.get(entry.target);
+    if (!player) continue;
+    clearTimeout(player.warmTimer);
+    if (!entry.isIntersecting || navigator.connection?.saveData ||
+        ['slow-2g','2g','3g'].includes(navigator.connection?.effectiveType)) continue;
+    player.warmTimer = setTimeout(() => {
+      if (document.hidden || player.visible || player.destroyed) return;
+      for (const video of player.videos) {
+        if (!video._ready && !video.readyState) player.ready(video).catch(() => {});
+      }
+    }, 180);
+  }
+}, {rootMargin: '220px 0px'});
 const viewportObserver=new IntersectionObserver(entries=>{
  for(const entry of entries){
   const controller=visiblePlayers.get(entry.target);
@@ -116,7 +144,7 @@ class Player{
   // A gesture only retries browser-blocked autoplay; no transport controls are displayed.
   this.onPointerDown=()=>{if(this.visible&&!this.want)this.play();};
   host.addEventListener('pointerdown',this.onPointerDown);
-  activePlayers.add(this);visiblePlayers.set(host,this);viewportObserver.observe(host);this.tick();
+  activePlayers.add(this);visiblePlayers.set(host,this);warmObserver.observe(host);viewportObserver.observe(host);this.tick();
  }
  setupDivider(){
   const stage=this.host.querySelector('.video-stage');
@@ -177,7 +205,7 @@ class Player{
   }
   this.raf=requestAnimationFrame(()=>this.tick());
  }
- destroy(){this.destroyed=true;this.splitObserver?.disconnect();this.host.removeEventListener('pointerdown',this.onPointerDown);this.pause();cancelAnimationFrame(this.raf);if(this.frameCallback!==undefined)this.left.cancelVideoFrameCallback(this.frameCallback);viewportObserver.unobserve(this.host);visiblePlayers.delete(this.host);activePlayers.delete(this);this.videos.forEach(v=>{v.removeAttribute('src');v.load();});}
+ destroy(){this.destroyed=true;this.splitObserver?.disconnect();this.host.removeEventListener('pointerdown',this.onPointerDown);this.pause();cancelAnimationFrame(this.raf);if(this.frameCallback!==undefined)this.left.cancelVideoFrameCallback(this.frameCallback);clearTimeout(this.warmTimer);warmObserver.unobserve(this.host);viewportObserver.unobserve(this.host);visiblePlayers.delete(this.host);activePlayers.delete(this);this.videos.forEach(v=>{v.removeAttribute('src');v.load();});}
 }
 function picker(host,items,onSelect){
  const el=$(host);el.innerHTML='';items.forEach((s,i)=>{const b=document.createElement('button');const poster=(s.videos?.ours||s.videos?.after||s.video)?.poster;if(poster){const img=document.createElement('img');img.dataset.src=poster;img.alt='';img.loading='lazy';b.append(img);}const label=document.createElement('span');label.textContent=s.title;b.append(label);b.className=i?'':'active';b.setAttribute('aria-pressed',String(!i));b.onclick=()=>{el.querySelectorAll('button').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b));});onSelect(s);};el.append(b);});
