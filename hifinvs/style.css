@@ -118,6 +118,23 @@ header.hero { padding: 52px 0 26px; font-family: "Times New Roman", Times, serif
   text-wrap: balance;
 }
 
+.teaser { max-width: 1020px; margin: 8px auto 36px; }
+.teaser a { display: block; cursor: zoom-in; }
+.teaser img { display: block; width: 100%; height: auto; }
+.teaser figcaption {
+  margin: 15px auto 0;
+  font: 400 clamp(17px, 1.6vw, 20px)/1.36 "Times New Roman", Times, serif;
+  color: #42494f;
+  text-align: center;
+  text-wrap: balance;
+}
+.teaser strong { display: block; margin-bottom: 5px; font-size: 1.05em; color: #24292e; }
+@media (max-width: 700px) {
+  .teaser { margin: 0 auto 24px; }
+  .teaser figcaption { margin-top: 12px; }
+  .teaser figcaption { text-align: left; text-wrap: pretty; }
+  .teaser strong { text-align: center; text-wrap: balance; }
+}
 #overview {
   max-width: 960px;
   margin: 0 auto;

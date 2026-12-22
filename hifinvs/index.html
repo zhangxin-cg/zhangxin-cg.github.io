@@ -6,8 +6,8 @@
   <meta name="description" content="HiFiNVS: High-Fidelity Novel View Synthesis from Unposed Images.">
   <title>HiFiNVS — High-Fidelity Novel View Synthesis</title>
   <link rel="icon" href="assets/favicon.svg?v=3" type="image/svg+xml">
-  <link rel="preload" as="image" href="assets/overview.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="preload" as="image" href="assets/teaser.png" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=5">
   <script defer src="data.js"></script><script defer src="app.js"></script>
 </head>
 <body>
@@ -42,6 +42,19 @@
     </button>
   </nav>
 </header>
+
+<figure class="teaser">
+  <a href="assets/teaser.png" target="_blank" rel="noopener" aria-label="View the full-resolution HiFiNVS figure">
+    <img src="assets/teaser.png" width="2880" height="1155" fetchpriority="high"
+         alt="Gaussian reconstruction from unposed images, DL3DV rendering quality, and bookshelf details before and after camera refinement.">
+  </a>
+  <figcaption>
+    <strong>HiFiNVS is a general feed-forward framework for high-fidelity novel view synthesis from unposed images.</strong>
+    <span>HiFiNVS achieves rendering quality competitive with that of methods using ground-truth camera poses.</span>
+    <span>The architecture is validated across different visual geometry backbones (DA3, π³, and VGGT).</span>
+    <span>The lightweight camera refiner uses rendering feedback to efficiently refine <span style="white-space: nowrap">backbone-predicted</span> cameras, improving both pose accuracy and unposed NVS quality.</span>
+  </figcaption>
+</figure>
 
 <section id="overview" aria-label="HiFiNVS overview demo">
   <video id="overview-video" muted playsinline loop controls preload="metadata"
