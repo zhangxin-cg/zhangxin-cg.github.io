@@ -6,6 +6,23 @@ D.camera.forEach(s=>s.title={speaker:'Speakers'}[s.id]||s.title);
 const $=s=>document.querySelector(s);
 const NAMES={ours:'HiFiNVS',xplat:'2Xplat',resplat:'ReSplat',adapt:'AdaptSplat',mvp:'MVP',gt:'HiFiNVS'};
 const COLORS=['#42978a','#e6b573','#a7b5c8','#b9b1ca','#bac7a8'];
+// Fetch below-the-fold images shortly before their section enters view.
+const nearbySections = new WeakSet();
+function loadPreview(el) {
+  if (el.dataset.poster) el.poster = el.dataset.poster;
+  if (el.dataset.src) el.src = el.dataset.src;
+}
+const previewObserver = new IntersectionObserver(entries => {
+  for (const {target, isIntersecting} of entries) {
+    if (!isIntersecting) continue;
+    nearbySections.add(target);
+    target.querySelectorAll('[data-poster], [data-src]').forEach(loadPreview);
+    previewObserver.unobserve(target);
+  }
+}, {rootMargin: '600px 0px'});
+for (const id of ['comparison','method','refinement','results']) {
+  previewObserver.observe(document.getElementById(id));
+}
 const activePlayers=new Set();
 $('#abstract-text').textContent=D.abstract;
 const visiblePlayers=new Map();
@@ -74,7 +91,8 @@ class Player{
   host.innerHTML=`<div class="video-stage">${right?'<video class="right-video" playsinline muted preload="none"></video>':''}<video class="${right?'left-video':'single-video'}" playsinline muted preload="none"></video>${right?'<div class="split-line"></div><input class="wipe-input" type="range" min="0" max="100" value="50" aria-label="Video comparison divider">':''}<canvas class="minimap" aria-label="Input cameras, render trajectory and current viewpoint" role="img"></canvas><span class="play-status" role="status"></span>${labels?`<div class="video-label left"><b>${labels[0][0]}</b>${labels[0][1]}</div>${right?`<div class="video-label right"><b>${labels[1][0]}</b>${labels[1][1]}</div>`:''}`:''}</div>`;
   this.left=host.querySelector('.left-video,.single-video');this.right=host.querySelector('.right-video');
   this.videos=[this.left,this.right].filter(Boolean);this.canvas=host.querySelector('canvas');this.status=host.querySelector('.play-status');
-  this.left.src=left.src;this.left.poster=left.poster;if(right){this.right.src=right.src;this.right.poster=right.poster;}
+  this.left.src=left.src;this.left.dataset.poster=left.poster;if(right){this.right.src=right.src;this.right.dataset.poster=right.poster;}
+  if(nearbySections.has(host.closest('section')))this.videos.forEach(loadPreview);
   this.videos.forEach(v=>{
    v.muted=true;v.controls=false;
    v.addEventListener('error',()=>{if(!this.destroyed){this.pause();this.status.textContent='Video unavailable';}});
@@ -162,7 +180,7 @@ class Player{
  destroy(){this.destroyed=true;this.splitObserver?.disconnect();this.host.removeEventListener('pointerdown',this.onPointerDown);this.pause();cancelAnimationFrame(this.raf);if(this.frameCallback!==undefined)this.left.cancelVideoFrameCallback(this.frameCallback);viewportObserver.unobserve(this.host);visiblePlayers.delete(this.host);activePlayers.delete(this);this.videos.forEach(v=>{v.removeAttribute('src');v.load();});}
 }
 function picker(host,items,onSelect){
- const el=$(host);el.innerHTML='';items.forEach((s,i)=>{const b=document.createElement('button');const poster=(s.videos?.ours||s.videos?.after||s.video)?.poster;if(poster){const img=document.createElement('img');img.src=poster;img.alt='';img.loading='lazy';b.append(img);}const label=document.createElement('span');label.textContent=s.title;b.append(label);b.className=i?'':'active';b.setAttribute('aria-pressed',String(!i));b.onclick=()=>{el.querySelectorAll('button').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b));});onSelect(s);};el.append(b);});
+ const el=$(host);el.innerHTML='';items.forEach((s,i)=>{const b=document.createElement('button');const poster=(s.videos?.ours||s.videos?.after||s.video)?.poster;if(poster){const img=document.createElement('img');img.dataset.src=poster;img.alt='';img.loading='lazy';b.append(img);}const label=document.createElement('span');label.textContent=s.title;b.append(label);b.className=i?'':'active';b.setAttribute('aria-pressed',String(!i));b.onclick=()=>{el.querySelectorAll('button').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b));});onSelect(s);};el.append(b);});
 }
 function compare(host,scene,baseline,old){
  old?.destroy();$(host.replace('-player','-setting')).textContent=`${scene.views} Views · 960 × 540`;const rightSetting=baseline==='xplat'?'Unposed':'Posed · GT Cameras';return new Player($(host),scene.videos.ours,scene.videos[baseline],scene.map,[['HiFiNVS','Unposed'],[NAMES[baseline],rightSetting]]);
@@ -183,7 +201,7 @@ const wrapMore=index=>(index+moreScenes.length)%moreScenes.length;
 for(let copy=0;copy<3;copy++){
  moreScenes.forEach((scene,index)=>{
   const button=document.createElement('button');button.dataset.index=index;
-  const img=document.createElement('img');img.src=scene.video.poster;img.alt='';img.loading='lazy';img.draggable=false;
+  const img=document.createElement('img');img.dataset.src=scene.video.poster;img.alt='';img.loading='lazy';img.draggable=false;
   const label=document.createElement('span');label.textContent=scene.title;
   button.append(img,label);button.onclick=()=>showMore(index);
   if(copy!==1){button.setAttribute('aria-hidden','true');button.tabIndex=-1;}
