@@ -30,25 +30,42 @@
 #more-scenes::-webkit-scrollbar{display:none}
 
 header.hero { padding: 52px 0 26px; font-family: "Times New Roman", Times, serif; }
-.hero .authors, .hero .affiliations, .resource-links {
+.hero h1 { margin-bottom: 18px; }
+.hero .venue { font-size: 23px; font-weight: 700; line-height: 1.25; margin: 0 0 16px; }
+.hero .authors {
+  margin: 0 auto;
+  font-size: clamp(19px, 1.8vw, 23px);
+  line-height: 1.6;
+  color: #303840;
+  text-wrap: balance;
+}
+.hero .authors span { display: inline-block; white-space: nowrap; }
+.hero .authors a { color: #1475b7; text-decoration: none; text-underline-offset: .2em; }
+.hero .authors a:is(:hover,:focus-visible) { text-decoration: underline; }
+.hero sup { font-size: .66em; color: #566574; line-height: 0; }
+.hero .authors sup { margin-left: .08em; }
+.hero .affiliations, .resource-links {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
 }
-.hero .authors {
-  gap: 7px 20px;
-  margin: 0 auto;
-  font-size: clamp(19px, 1.8vw, 23px);
-  line-height: 1.3;
-  color: #303840;
+.hero .affiliations {
+  gap: 8px 24px;
+  margin: 15px auto 0;
+  color: #414b55;
+  font-size: 20px;
+  line-height: 1.5;
 }
-.hero .authors a { color: #1475b7; text-decoration: none; text-underline-offset: .2em; }
-.hero .authors a:is(:hover,:focus-visible) { text-decoration: underline; }
-.hero sup { font-size: .66em; color: #566574; line-height: 0; margin: 0 .12em; }
-.hero .venue { font-size: 23px; font-weight: 700; line-height: 1.25; margin: 14px 0 8px; }
-.hero .affiliations { gap: 4px 26px; margin: 0; color: #525a61; font-size: 20px; line-height: 1.35; }
-.hero .authors span, .hero .affiliations span { white-space: nowrap; }
+.hero .affiliations span { white-space: nowrap; }
+.hero .affiliations svg {
+  width: 1.12em;
+  height: 1.12em;
+  vertical-align: middle;
+  margin: 0 .27em .14em .16em;
+}
+.hero .affiliations .zju { width: 1.4em; height: 1.2em; }
+.hero .affiliations .geely { width: 2.08em; height: .64em; }
 .resource-links { gap: 10px; margin: 22px auto 0; }
 .resource-links :is(a,button) {
   display: inline-flex; justify-content: center; align-items: center; gap: 8px;
@@ -60,15 +77,12 @@ header.hero { padding: 52px 0 26px; font-family: "Times New Roman", Times, serif
 .resource-links svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .resource-links .hf { font-size: 19px; }
 .resource-links small { font-size: 11px; font-weight: 400; color: #d5dae0; }
-@media (min-width: 601px) and (max-width: 1099px) {
-  .hero .authors { max-width: 555px; }
-}
 @media (max-width: 700px) {
   header.hero { padding: 33px 0 20px; }
-  .hero .authors { gap: 6px 13px; font-size: 17px; max-width: 340px; }
-  .hero .affiliations { font-size: clamp(12px, 3.75vw, 17px); gap: 3px 9px; }
-  .hero .venue { font-size: 20px; margin: 12px 0 6px; }
-  .resource-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; max-width: 490px; margin-top: 17px; }
+  .hero .authors { font-size: 17px; line-height: 1.7; }
+  .hero .affiliations { font-size: clamp(12px, 3.75vw, 17px); gap: 9px 14px; }
+  .hero .venue { font-size: 20px; margin-bottom: 13px; }
+  .resource-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; max-width: 490px; margin-top: 20px; }
   .resource-links :is(a,button) {
     width: 100%; font-size: 14px; padding: 7px 1px; height: 51px;
     flex-wrap: wrap; gap: 2px 4px; border-radius: 15px;
@@ -116,6 +130,26 @@ header.hero { padding: 52px 0 26px; font-family: "Times New Roman", Times, serif
   font-optical-sizing: none;
   letter-spacing: normal;
   text-wrap: balance;
+}
+
+@media (max-width: 520px) {
+  .hero .affiliations { gap: 8px clamp(6px, 10vw - 26px, 16px); margin-top: 17px; }
+  .hero .affiliations span { position: relative; padding-top: 1.85em; }
+  .hero .affiliations svg {
+    position: absolute;
+    top: .75em;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 1.5em;
+    height: 1.5em;
+    margin: 0;
+  }
+  .hero .affiliations .zju { width: 1.84em; height: 1.55em; }
+  .hero .affiliations .geely { width: 2.68em; height: .82em; }
+  .hero .affiliations sup { margin-right: .15em; }
+}
+@media (max-width: 345px) {
+  .hero .authors { margin-inline: -12px; }
 }
 
 .teaser { max-width: 1020px; margin: 8px auto 36px; }
