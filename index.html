@@ -3,9 +3,27 @@
     <title>Xin Zhang - Home Page</title>
     
     <meta name="author" content="Xin Zhang">
-    <!-- <meta name="viewport" content="width=device-width, initial-scale=1"> -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     
     <link rel="stylesheet" type="text/css" href="glab.css">
+    <style>
+      @media (min-width: 701px) { .publications tr:nth-child(-n+2) > td:first-child { padding-block: 8px; } }
+      .publication-video {
+        display: block; width: 350px; height: auto; aspect-ratio: 16 / 9;
+        object-fit: cover; transition: transform .3s ease;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .image-container:hover .publication-video { transform: scale(.96); }
+      }
+      @media (max-width: 700px) {
+        body > table { width: calc(100% - 28px) !important; }
+        .publications, .publications tbody, .publications tr, .publications td { display: block; }
+        .publications td + td { padding: 14px 0 20px !important; }
+        .publications .image-container { display: block; }
+        .publications .image-container :is(img, video) { width: 100%; height: auto; max-width: 420px; margin: auto; }
+        .publications p { text-align: left; }
+      }
+    </style>
   </head>
   
   <body data-new-gr-c-s-check-loaded="14.1062.0" data-gr-ext-installed="" style="margin: 0;padding: 0;">
@@ -81,8 +99,68 @@
             </tr>
           </tbody></table>
 
-          <table style="width:100%;"><tbody>
+          <table class="publications" style="width:100%;"><tbody>
 
+
+            <tr>
+              <td style="vertical-align:middle;">
+                <div class="image-container">
+                  <a href="https://gaohchen.github.io/ALBUM/">
+                    <video class="publication-video" src="videos/album.mp4" poster="images/album_teaser.webp"
+                           muted loop playsinline preload="none" aria-label="ALBUM retrieves and aligns furniture in a reconstructed room"></video>
+                  </a>
+                </div>
+              </td>
+              <td style="padding:20px; vertical-align:middle;">
+                <a href="https://gaohchen.github.io/ALBUM/"><papertitle>ALBUM: Asset Localization By Unified Matching</papertitle></a>
+                <br><br>
+                <a href="https://gaohchen.github.io/"><u>Huachen Gao</u></a>,
+                <a>Xin Zhang</a>,
+                <a href="https://youjiazhang.github.io/"><u>Youjia Zhang</u></a>,
+                <a href="https://www.sibowu.com"><u>Sibo Wu</u></a>,
+                <a>Wending Zhou</a>,
+                <a href="https://scholar.google.com/citations?user=-rCulKwAAAAJ&amp;hl=en"><u>Bingbing Liu</u></a>,
+                <a href="https://apchenstu.github.io/"><u>Anpei Chen</u></a>
+                <br><br>
+                <conf>arXiv 2026</conf><br><br>
+                <a href="https://gaohchen.github.io/ALBUM/"><CLICK>project</CLICK></a> |
+                <a href="https://arxiv.org/pdf/2612.39740"><CLICK>paper</CLICK></a> |
+                <a href="https://github.com/Inception3D/ALBUM"><CLICK>code</CLICK></a> |
+                <a href="https://huggingface.co/datasets/Infinite888/ALBUM-Dataset"><CLICK>dataset</CLICK></a>
+                <br>
+                <p>ALBUM reconstructs scenes from multi-view images by retrieving and aligning 3D assets.</p>
+              </td>
+            </tr>
+
+            <tr>
+              <td style="vertical-align:middle;">
+                <div class="image-container">
+                  <a href="https://zhangxin-cg.github.io/hifinvs/">
+                    <video class="publication-video" src="videos/hifinvs.mp4" poster="images/hifinvs_preview.jpg"
+                           muted loop playsinline preload="none" aria-label="DA3 point cloud transitioning to HiFiNVS novel views"></video>
+                  </a>
+                </div>
+              </td>
+              <td style="padding:20px; vertical-align:middle;">
+                <a href="https://zhangxin-cg.github.io/hifinvs/"><papertitle>HiFiNVS: High-Fidelity Novel View Synthesis from Unposed Images</papertitle></a>
+                <br><br>
+                <a>Xin Zhang</a>,
+                <a href="https://apchenstu.github.io/"><u>Anpei Chen</u></a>,
+                <a href="https://venite-xjc.github.io/"><u>Jincheng Xiong</u></a>,
+                <a href="https://turandai.github.io/"><u>Pinxuan Dai</u></a>,
+                <a>Zhanhua Zhang</a>,
+                <a href="https://houericsy.github.io/"><u>Shuaiying Hou</u></a>,
+                <a href="http://www.cad.zju.edu.cn/home/weiweixu/index.htm"><u>Weiwei Xu</u></a>
+                <br><br>
+                <conf>ICLR 2027</conf><br><br>
+                <a href="https://zhangxin-cg.github.io/hifinvs/"><CLICK>project</CLICK></a> |
+                <a href="https://arxiv.org/pdf/2612.44226"><CLICK>paper</CLICK></a> |
+                <a href="https://github.com/zhangxin-cg/HiFiNVS"><CLICK>code</CLICK></a> |
+                <a href="https://huggingface.co/ZZzhangxin/HiFiNVS"><CLICK>models</CLICK></a>
+                <br>
+                <p>HiFiNVS uses a visual geometry backbone to synthesize high-fidelity novel views from unposed images.</p>
+              </td>
+            </tr>
 
             <tr>
               <td style="vertical-align:middle;">
@@ -111,7 +189,7 @@
                   <a href="https://arxiv.org/pdf/2507.20200"><CLICK>paper</CLICK></a>
                   <!-- <a href="https://www.youtube.com/embed/sb1AeLB6tg4?si=sqTZ50vyJTJIoHlW"><CLICK>video</CLICK></a> -->
                   <br>
-                  <p>We decouple the geometry and appearance of Gaussian splatting to enhance the rendering of fine scene details.</p>
+                  <p>NeST-Splatting decouples geometry and appearance in Gaussian splatting to render fine scene details.</p>
                 </td>
               </tr> 
               <tr>
@@ -195,7 +273,9 @@
             <papertitle>3D reconstruction with neural implicit representation</papertitle>
           </a>
 
-        <p>一等奖 (the first prize, among 466 teams, Prize: ¥400,000)</p>
+          <br><br>
+          <conf>2024</conf><br><br>
+          <p>一等奖 (the first prize, among 466 teams, Prize: ¥400,000)</p>
       </td>
       </tr> 
     </tbody></table>
@@ -225,4 +305,26 @@
     </table>
 
 
+    <script>
+      const previews = document.querySelectorAll('.publication-video');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const observer = new IntersectionObserver(entries => {
+        for (const {target, intersectionRatio} of entries) {
+          if (!reducedMotion.matches && intersectionRatio >= 0.15) {
+            target.play().catch(() => {});
+          } else {
+            target.pause();
+          }
+        }
+      }, {threshold: 0.15});
+      function updatePreviews() {
+        observer.disconnect();
+        previews.forEach(video => {
+          if (reducedMotion.matches) video.pause();
+          else observer.observe(video);
+        });
+      }
+      updatePreviews();
+      reducedMotion.addEventListener('change', updatePreviews);
+    </script>
   </body><grammarly-desktop-integration data-grammarly-shadow-root="true"></grammarly-desktop-integration></html>
