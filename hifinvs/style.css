@@ -58,6 +58,9 @@ header.hero { padding: 52px 0 26px; font-family: "Times New Roman", Times, serif
   line-height: 1.5;
 }
 .hero .affiliations span { white-space: nowrap; }
+@media (max-width: 980px) {
+  .hero .affiliations span:first-child { flex-basis: 100%; white-space: normal; }
+}
 .hero .affiliations svg {
   width: 1.12em;
   height: 1.12em;
